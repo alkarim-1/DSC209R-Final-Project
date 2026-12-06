@@ -610,7 +610,13 @@ svg.show-male .df, svg.show-male .l4 { display: none; }
     font-size: 13px;
 }
 
+.ali-crosshair {
+    pointer-events: none;
+}
 
+.ali-brush .overlay {
+    cursor: crosshair;
+}
 
 /* ==================================================
    AND / BUT / THEREFORE LABELS

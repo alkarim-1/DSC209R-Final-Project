@@ -599,30 +599,14 @@
                                     x.invert
                                 );
 
-
-                        if (
-                            Math.abs(
-                                end -
-                                start
-                            ) < 1
-                        ) {
-
+                        if (event.selection[1] - event.selection[0] < 5) {
                             return;
                         }
 
-
                         selectedRange = [
-                            Math.max(
-                                fullYearExtent[0],
-                                Math.round(start)
-                            ),
-
-                            Math.min(
-                                fullYearExtent[1],
-                                Math.round(end)
-                            )
+                          Math.max(fullYearExtent[0], start),
+                          Math.min(fullYearExtent[1], end)
                         ];
-
 
                         render();
                     }
@@ -648,10 +632,8 @@
 
         const crosshair =
             chart.append("g")
-                .style(
-                    "display",
-                    "none"
-                );
+                .style("pointer-events", "none")
+                .style("display", "none");
 
 
         crosshair

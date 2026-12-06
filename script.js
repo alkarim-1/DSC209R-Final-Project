@@ -599,17 +599,39 @@
                                     x.invert
                                 );
 
-                        if (
-                            event.selection[1] - event.selection[0] < 5 ||
-                            Math.abs(end - start) < 2
-                        ) {
+                        // Ignore accidental clicks
+                        if (event.selection[1] - event.selection[0] < 5) {
                             brushLayer.call(brush.move, null);
                             return;
                         }
 
+                        // Automatically expand narrow selections
+                        const minSpan = 1;
+
+                        let zoomStart = start;
+                        let zoomEnd = end;
+
+                        if (zoomEnd - zoomStart < minSpan) {
+                            const center = (start + end) / 2;
+
+                            zoomStart = center - minSpan / 2;
+                            zoomEnd = center + minSpan / 2;
+                        }
+
+                        // Keep selection within available years
+                        if (zoomStart < fullYearExtent[0]) {
+                            zoomEnd += fullYearExtent[0] - zoomStart;
+                            zoomStart = fullYearExtent[0];
+                        }
+
+                        if (zoomEnd > fullYearExtent[1]) {
+                            zoomStart -= zoomEnd - fullYearExtent[1];
+                            zoomEnd = fullYearExtent[1];
+                        }
+
                         selectedRange = [
-                          Math.max(fullYearExtent[0], start),
-                          Math.min(fullYearExtent[1], end)
+                            Math.max(fullYearExtent[0], zoomStart),
+                            Math.min(fullYearExtent[1], zoomEnd)
                         ];
 
                         render();

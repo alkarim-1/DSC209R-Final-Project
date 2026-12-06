@@ -277,6 +277,12 @@
             .remove();
 
 
+        tooltip.style(
+            "display",
+            "none"
+        );
+
+
         const countryData =
             data
                 .filter(
@@ -462,7 +468,13 @@
             )
             .call(
                 d3.axisBottom(x)
-                    .ticks(7)
+                    .ticks(
+                        Math.min(
+                            7,
+                            visibleYears[1] -
+                            visibleYears[0]
+                        )
+                    )
                     .tickFormat(
                         d3.format("d")
                     )
@@ -487,6 +499,14 @@
         /*
         DRAW FEMALE + MALE LINES
         */
+
+        svg.append("defs")
+            .append("clipPath")
+            .attr("id", "ali-clip")
+            .append("rect")
+            .attr("width", innerWidth)
+            .attr("height", innerHeight);
+
 
         config.keys.forEach(
             key => {
@@ -518,6 +538,10 @@
                     .attr(
                         "class",
                         "ali-line"
+                    )
+                    .attr(
+                        "clip-path",
+                        "url(#ali-clip)"
                     )
                     .attr(
                         "fill",
@@ -590,12 +614,12 @@
                         selectedRange = [
                             Math.max(
                                 fullYearExtent[0],
-                                start
+                                Math.round(start)
                             ),
 
                             Math.min(
                                 fullYearExtent[1],
-                                end
+                                Math.round(end)
                             )
                         ];
 
@@ -605,7 +629,8 @@
                 );
 
 
-        chart.append("g")
+        const brushLayer =
+            chart.append("g")
             .attr(
                 "class",
                 "ali-brush"
@@ -645,27 +670,7 @@
             );
 
 
-        const overlay =
-            chart.append("rect")
-                .attr(
-                    "class",
-                    "ali-hover"
-                )
-                .attr(
-                    "width",
-                    innerWidth
-                )
-                .attr(
-                    "height",
-                    innerHeight
-                )
-                .attr(
-                    "fill",
-                    "transparent"
-                );
-
-
-        overlay
+        brushLayer
             .on(
                 "mousemove",
 

@@ -406,17 +406,17 @@
                     Number.isFinite
                 );
 
+        const safeValues = values.length > 0
+            ? values
+            : countryData
+                .flatMap(d => config.keys.map(key => d[key.key]))
+                .filter(Number.isFinite);
 
         const lower =
-            Math.max(
-                0,
-                d3.min(values) - 8
-            );
-
+            Math.max(0, d3.min(safeValues) - 8);
 
         const upper =
-            d3.max(values) + 4;
-
+            d3.max(safeValues) + 4;
 
         const y =
             d3.scaleLinear()
@@ -599,7 +599,11 @@
                                     x.invert
                                 );
 
-                        if (event.selection[1] - event.selection[0] < 5) {
+                        if (
+                            event.selection[1] - event.selection[0] < 5 ||
+                            Math.abs(end - start) < 2
+                        ) {
+                            brushLayer.call(brush.move, null);
                             return;
                         }
 

@@ -52,8 +52,8 @@
     const margin = {
         top: 20,
         right: 22,
-        bottom: 43,
-        left: 62
+        bottom: 55,
+        left: 70
     };
 
 
@@ -494,6 +494,27 @@
                 d3.axisLeft(y)
                     .ticks(6)
             );
+
+        // X AXIS TITLE
+        chart.append("text")
+            .attr("x", innerWidth / 2)
+            .attr("y", innerHeight + 38)
+            .attr("text-anchor", "middle")
+            .attr("fill", "#1b2a49")
+            .attr("font-size", "12px")
+            .attr("font-weight", "600")
+            .text("Year");
+
+        // Y AXIS TITLE
+        chart.append("text")
+            .attr("transform", "rotate(-90)")
+            .attr("x", -innerHeight / 2)
+            .attr("y", -45)
+            .attr("text-anchor", "middle")
+            .attr("fill", "#1b2a49")
+            .attr("font-size", "12px")
+            .attr("font-weight", "600")
+            .text("Life Expectancy (Years)");
 
 
         /*
